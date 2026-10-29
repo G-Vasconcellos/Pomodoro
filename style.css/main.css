@@ -1,0 +1,21 @@
+body {
+    background-color: rgb(77, 77, 253);
+}
+
+h1{
+    text-align: center;
+    background-color: brown;
+}
+.Minutos {
+    border: 2px solid black;
+    display: inline-block;
+    text-align: center;
+    margin-left: 50%;
+}
+
+.Segundos{
+    border: 2px solid black;
+    display: inline-block;
+    text-align: center;
+    margin-left: 50%;
+}
