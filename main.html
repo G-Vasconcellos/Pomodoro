@@ -1,20 +1,69 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="style.css/main.css">
-    <title>Pomodoro</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pomodoro Lofi</title>
+  <link rel="stylesheet" href="style.css/main.css" />
 </head>
 <body>
-    <div>
-        <h1>Pomodoro</h1>
-    </div>
-    <div class="Minutos">
-        <h2>Minutos</h2>
-    </div>
-    <div class="Segundos">
-        <h2>Segundos</h2>
-    </div>
+  <div class="layout">
+
+    <!-- COLUNA ESQUERDA -->
+    <aside class="sidebar">
+
+      <!-- Quadrado superior: configuração de horários -->
+      <section class="panel config">
+        <h2 class="panel-title">Tempo de foco</h2>
+
+        <div class="time-inputs">
+          <label class="field">
+            <span>Horas</span>
+            <input type="number" id="inputHours" min="0" max="23" value="0" />
+          </label>
+          <label class="field">
+            <span>Minutos</span>
+            <input type="number" id="inputMinutes" min="0" max="59" value="25" />
+          </label>
+        </div>
+
+        <div class="presets">
+          <span class="presets-label">Pré-programados</span>
+          <div class="presets-row">
+            <button class="preset" data-h="0" data-m="25">25 min</button>
+            <button class="preset" data-h="0" data-m="50">50 min</button>
+            <button class="preset" data-h="1" data-m="30">1h30</button>
+          </div>
+        </div>
+
+        <div class="controls">
+          <button id="btnStart" class="btn btn-primary">Iniciar</button>
+          <button id="btnPause" class="btn" disabled>Pausar</button>
+          <button id="btnReset" class="btn">Zerar</button>
+        </div>
+      </section>
+
+      <!-- Quadrado inferior: player da playlist lofi -->
+      <section class="panel player">
+        <h2 class="panel-title">Lofi</h2>
+        <div class="player-frame">
+          <iframe id="ytPlayer" width="560" height="315" src="https://www.youtube.com/embed/xbeH0wcBwjw?si=1as_IR2yWUbC2hxK" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </div>
+      </section>
+    </aside>
+
+    <!-- LADO DIREITO: relógio -->
+    <main class="clock-area">
+      <div class="clock" id="clock">
+        <div class="digit-box" id="hh">00</div>
+        <div class="digit-box" id="mm">25</div>
+        <div class="seconds" id="ss">00</div>
+      </div>
+      <p class="status" id="status">Pronto para começar</p>
+    </main>
+
+  </div>
+
+  <script src="Js/Script.js"></script>
 </body>
 </html>
