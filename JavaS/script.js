@@ -22,7 +22,9 @@ let interval = null;
 // Para parar: voltamos o iframe ao link original.
 const frame = $("ytPlayer");
 const ORIGINAL_SRC = frame.getAttribute("src");
-const VIDEO_ID = "xbeH0wcBwjw";
+
+// O ID do vídeo é lido automaticamente do iframe (não precisa mudar aqui)
+const VIDEO_ID = new URL(ORIGINAL_SRC).pathname.split("/").pop();
 let musicOn = false;
 
 function playMusic() {
